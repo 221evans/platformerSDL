@@ -20,7 +20,9 @@ add_executable(platformerSDL main.c
         entities/player.c
         entities/player.h
         engine/texture_loading.c
-        engine/texture_loading.h)
+        engine/texture_loading.h
+        engine/input.c
+        engine/input.h)
 
 target_link_libraries(platformerSDL PRIVATE SDL3::SDL3 SDL3_image::SDL3_image)
 

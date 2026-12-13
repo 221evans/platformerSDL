@@ -3,6 +3,8 @@
 //
 
 #include "player.h"
+
+#include "../engine/input.h"
 #include "../engine/texture_loading.h"
 
 void init_player(Player *player, SDL_Renderer *renderer) {
@@ -23,18 +25,15 @@ void init_player(Player *player, SDL_Renderer *renderer) {
     player->gravity = 200.0f;
 }
 
-void update_player(Player *player, float delta_time) {
-    const bool *key_state = SDL_GetKeyboardState(nullptr);
+void update_player(Player *player, float delta_time, Input* input) {
 
-    if (key_state[SDL_SCANCODE_A]) {
-        player->dest_rect.x -= player->speed * delta_time;
-    }
-    if (key_state[SDL_SCANCODE_D]) {
+    if (key_held(input, SDL_SCANCODE_D)) {
         player->dest_rect.x += player->speed * delta_time;
     }
-
-    // Need to refactor for key pressed instead of held down
-    if (key_state[SDL_SCANCODE_SPACE]) {
+    if (key_held(input, SDL_SCANCODE_A)) {
+        player->dest_rect.x -= player->speed * delta_time;
+    }
+    if (key_pressed(input, SDL_SCANCODE_SPACE)) {
         player_jump(player, delta_time);
     }
 

@@ -6,7 +6,7 @@
 #define PLATFORMERSDL_PLAYER_H
 #include "SDL3/SDL.h"
 #include "SDL3_image/SDL_image.h"
-
+#include "../engine/input.h"
 typedef struct {
     SDL_Texture *idle_texture;
     SDL_Texture *jump_texture;
@@ -20,7 +20,7 @@ typedef struct {
 }Player;
 
 void init_player(Player *player, SDL_Renderer *renderer);
-void update_player(Player *player, float delta_time);
+void update_player(Player *player, float delta_time, Input *input);
 void draw_player(Player *player, SDL_Renderer *renderer);
 
 void player_jump(Player *player, float delta_time);
